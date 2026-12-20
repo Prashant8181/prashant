@@ -9,6 +9,10 @@ public class DBConnection {
             String url = System.getenv().getOrDefault("DB_URL",DEFAULT_URL);
             String user =System.getenv().getOrDefault("DB_USER","root");
             String password = System.getenv().getOrDefault("DB_password","");
+             if (url.isBlank() || user.isBlank() || password.isBlank()) {
+                 System.out.printIn("Missing database configuration");
+                 return null;
+             }
             try {
                 Class.Forname("com.mysql.cj.jdbc.Driver");
                 Connection conn = DriverManager.getConnection(url, user, password);
