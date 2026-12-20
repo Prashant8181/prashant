@@ -10,6 +10,7 @@ public class DBConnection {
             String user =System.getenv().getOrDefault("DB_USER","root");
             String password = System.getenv().getOrDefault("DB_password","");
             try {
+                Class.Forname("com.mysql.cj.jdbc.Driver");
                 Connection conn = DriverManager.getConnection(url, user, password);
                 System.out.println("Connected to Cloud DB");
                 return conn;
