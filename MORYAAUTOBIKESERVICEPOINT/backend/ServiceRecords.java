@@ -22,7 +22,7 @@ public class ServiceRecords {
                     "NextDueKM INT NULL, " +
                     "ServiceDate DATE, " +
                     "NextServiceDate DATE, " +
-                    "InvoiceNo VARCHAR(20)" +
+                    "InvoiceNo VARCHAR(20) UNIQUE" +
                     ")";
 
             Statement stmt = conn.createStatement();
