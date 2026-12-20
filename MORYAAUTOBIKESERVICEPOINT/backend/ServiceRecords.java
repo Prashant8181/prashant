@@ -1,0 +1,38 @@
+import java.sql.Connection;
+import java.sql.Statement;
+
+public class ServiceRecords {
+
+    public static void main(String[] args) {
+
+        try {
+            Connection conn = DBConnection.getConnection();
+            if (conn == null) {
+                System.out.printIn("Database connection failed");
+                return;
+            }
+
+            String query = "CREATE TABLE IF NOT EXISTS ServiceRecords (" +
+                    "RowNo INT AUTO_INCREMENT PRIMARY KEY, " +
+                    "Name VARCHAR(100) NULL, " +
+                    "Mob VARCHAR(15) NULL, " +
+                    "VehicleNo VARCHAR(20) NOT NULL, " +
+                    "Model VARCHAR(50) NOT NULL, " +
+                    "RunningKM INT NULL, " +
+                    "NextDueKM INT NULL, " +
+                    "ServiceDate DATE, " +
+                    "NextServiceDate DATE, " +
+                    "InvoiceNo VARCHAR(20) UNIQUE" +
+                    ")";
+
+            Statement stmt = conn.createStatement();
+            stmt.executeUpdate(query);
+
+            System.out.println("Table Created Successfully");
+
+        } catch (Exception e) {
+            System.out.println("Error creating table");
+            e.printStackTrace();
+        }
+    }
+}
