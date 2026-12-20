@@ -7,6 +7,10 @@ public class ServiceRecords {
 
         try {
             Connection conn = DBConnection.getConnection();
+            if (conn == null) {
+                System.out.printIn("Database connection failed");
+                return;
+            }
 
             String query = "CREATE TABLE IF NOT EXISTS ServiceRecords (" +
                     "RowNo INT AUTO_INCREMENT PRIMARY KEY, " +
