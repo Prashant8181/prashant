@@ -22,7 +22,25 @@ public class DBConnection {
         }
     }
 
-    public static void main(String[] args) {
-        getConnection();
+   private DBConnection() {
     }
-}
+
+    public static boolean isValid(Connection conn) {
+        try {
+            return conn != null && !conn.isClosed() && conn.isValid(2);
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    public static void main(String[] args) {
+        try (Connection conn = getConnection()) {
+            if (isValid(conn)) {
+                System.out.println("Connection verified");
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+        
+   
