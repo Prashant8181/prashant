@@ -8,7 +8,7 @@ public class ServiceRecords {
         try {
             Connection conn = DBConnection.getConnection();
 
-            String query = "CREATE TABLE ServiceRecords (" +
+            String query = "CREATE TABLE IF NOT EXISTS ServiceRecords (" +
                     "RowNo INT AUTO_INCREMENT PRIMARY KEY, " +
                     "Name VARCHAR(100) NULL, " +
                     "Mob VARCHAR(15) NULL, " +
