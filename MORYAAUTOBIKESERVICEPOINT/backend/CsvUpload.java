@@ -13,8 +13,8 @@ public class CsvUpload {
         try {
             Connection conn = DBConnection.getConnection();
 
-            String query = "INSERT INTO ServiceRecords (mob, ServiceDate, model) VALUES (?, ?, ?)";
-            PreparedStatement ps = conn.prepareStatement(query);
+             "INSERT INTO ServiceRecords (mob, ServiceDate, model) VALUES (?, ?, ?)";
+            PreparedStatement ps = conn.prepareStatement("INSERT INTO ServiceRecords (mob, ServiceDate, model) VALUES (?, ?, ?)");
 
             BufferedReader br = new BufferedReader(new FileReader(filePath));
             String line;
