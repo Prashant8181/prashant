@@ -7,10 +7,8 @@ public class InsertDemo {
 
         try {
             Connection conn = DBConnection.getConnection();
-
-            String query = "INSERT INTO demo (name, mobile) VALUES (?, ?)";
-
-            PreparedStatement ps = conn.prepareStatement(query);
+            PreparedStatement ps = conn.prepareStatement("INSERT INTO demo (name, mobile) VALUES (?, ?)")
+        ) {        
 
             ps.setString(1, "Prashant");
             ps.setString(2, "9876543210");
