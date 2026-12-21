@@ -10,8 +10,13 @@ public class InsertDemo {
             PreparedStatement ps = conn.prepareStatement("INSERT INTO demo (name, mobile) VALUES (?, ?)")
         ) {        
 
-            ps.setString(1, "Prashant");
-            ps.setString(2, "9876543210");
+            String name = "Prashant";
+            String mobile = "9876543210";
+            if (name.isBlank() || mobile.isBlank()) {
+                throw new IllegalArgumentException("Name and mobile must not be blank");
+            }
+            ps.setString(1, name);
+            ps.setString(2, mobile);    
 
             ps.executeUpdate();
 
