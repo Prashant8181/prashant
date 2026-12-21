@@ -18,9 +18,9 @@ public class InsertDemo {
             ps.setString(1, name);
             ps.setString(2, mobile);    
 
-            ps.executeUpdate();
+            int rows = ps.executeUpdate();
 
-            System.out.println("Data Inserted Successfully");
+            System.out.println("Data Inserted Successfully.Rows affected: "+ rows);
 
         } catch (Exception e) {
             System.out.println("Error inserting data");
