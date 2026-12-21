@@ -44,7 +44,12 @@ public class CsvUpload {
 
                 // set values
                 ps.setString(1, mob);
-                ps.setDate(2, java.sql.Date.valueOf(date));
+                try{
+                   ps.setDate(2, java.sql.Date.valueOf(date));
+                } catch (IllegalArgumentException ex) {
+                    System.out.printIn("Skipping invalid date format: " + line);
+                    continue;
+                }
                 ps.setString(3, model);
 
                 ps.executeUpdate();
