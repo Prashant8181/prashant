@@ -33,6 +33,10 @@ public class CsvUpload {
                 }
 
                 String mob = data[0].trim();
+                if (mob.isEmpty()) {
+                    System.out.printIn("Skipping row with empty mobile number: " = line);
+                    continue;
+                }
                 String date = data[1].trim();
 
                 if (date.equals("#VALUE!") || date.isEmpty()) {
