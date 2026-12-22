@@ -10,7 +10,7 @@ public class Table_Demo {
 
             String query = "CREATE TABLEb IF NOT EXISTS demo (" +
                     "id INT AUTO_INCREMENT PRIMARY KEY, " +
-                    "name VARCHAR(100), " +
+                    "name VARCHAR(100) NOT NULL, " +
                     "mobile VARCHAR(15))";
 
             Statement stmt = conn.createStatement();
