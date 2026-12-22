@@ -1,0 +1,28 @@
+import java.sql.Connection;
+import java.sql.Statement;
+
+public class UpdateTable {
+
+    public static void main(String[] args) {
+
+        try {
+            Connection conn = DBConnection.getConnection();
+
+            String query1 = "ALTER TABLE ServiceRecords " +
+                            "MODIFY VehicleNo VARCHAR(20) NULL";
+
+            String query2 = "TRUNCATE TABLE ServiceRecords ";
+
+            Statement stmt = conn.createStatement();
+
+            //stmt.executeUpdate(query1);
+            stmt.executeUpdate(query2);
+
+            System.out.println("Columns updated successfully");
+
+        } catch (Exception e) {
+            System.out.println("Error updating table");
+            e.printStackTrace();
+        }
+    }
+}
