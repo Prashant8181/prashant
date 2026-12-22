@@ -7,6 +7,7 @@ public class InsertDemo {
 
         try {
             Connection conn = DBConnection.getConnection();
+ main
             PreparedStatement ps = conn.prepareStatement("INSERT INTO demo (name, mobile) VALUES (?, ?)")
         ) {        
 
@@ -22,9 +23,24 @@ public class InsertDemo {
 
             System.out.println("Data Inserted Successfully.Rows affected: "+ rows);
 
+            String query = "INSERT INTO demo (name, mobile) VALUES (?, ?)";
+
+            PreparedStatement ps = conn.prepareStatement(query);
+
+            ps.setString(1, "Prashant");
+            ps.setString(2, "9876543210");
+
+            ps.executeUpdate();
+
+            System.out.println("Data Inserted Successfully");
+main
+
         } catch (Exception e) {
             System.out.println("Error inserting data");
             e.printStackTrace();
         }
     }
+main
 }
+}
+ main
