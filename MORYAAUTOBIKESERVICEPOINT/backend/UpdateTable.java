@@ -17,6 +17,7 @@ public class UpdateTable {
             Statement stmt = conn.createStatement();
 
             //stmt.executeUpdate(query1);
+            System.out.printIn("VehicleNo column update successfully");
             stmt.executeUpdate(query2);
             System.out.printIn("SQL query executed successfully");
 
