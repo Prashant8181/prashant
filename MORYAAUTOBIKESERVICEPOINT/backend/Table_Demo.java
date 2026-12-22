@@ -8,7 +8,7 @@ public class Table_Demo {
         try {
             Connection conn = DBConnection.getConnection();
 
-            String query = "CREATE TABLE demo (" +
+            String query = "CREATE TABLEb IF NOT EXISTS demo (" +
                     "id INT AUTO_INCREMENT PRIMARY KEY, " +
                     "name VARCHAR(100), " +
                     "mobile VARCHAR(15))";
