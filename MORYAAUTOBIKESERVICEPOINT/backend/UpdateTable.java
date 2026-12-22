@@ -18,7 +18,7 @@ public class UpdateTable {
             //stmt.executeUpdate(query1);
             stmt.executeUpdate(query2);
 
-            System.out.println("Columns updated successfully");
+            System.out.println("ServiceRecords table udated successfully");
 
         } catch (Exception e) {
             System.out.println("Error updating table");
