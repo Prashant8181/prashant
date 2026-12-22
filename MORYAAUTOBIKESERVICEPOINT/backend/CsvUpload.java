@@ -12,10 +12,7 @@ public class CsvUpload {
 
         try {
             Connection conn = DBConnection.getConnection();
-
-            String query = "INSERT INTO ServiceRecords (mob, ServiceDate, model) VALUES (?, ?, ?)";
-            PreparedStatement ps = conn.prepareStatement(query);
-
+            PreparedStatement ps = conn.prepareStatement("INSERT INTO ServiceRecords (mob, ServiceDate, model) VALUES (?, ?, ?)");
             BufferedReader br = new BufferedReader(new FileReader(filePath));
             String line;
 
@@ -33,6 +30,10 @@ public class CsvUpload {
                 }
 
                 String mob = data[0].trim();
+                if (mob.isEmpty()) {
+                    System.out.printIn("Skipping row with empty mobile number: " = line);
+                    continue;
+                }
                 String date = data[1].trim();
 
                 if (date.equals("#VALUE!") || date.isEmpty()) {
@@ -44,7 +45,12 @@ public class CsvUpload {
 
                 // set values
                 ps.setString(1, mob);
-                ps.setDate(2, java.sql.Date.valueOf(date));
+                try{
+                   ps.setDate(2, java.sql.Date.valueOf(date));
+                } catch (IllegalArgumentException ex) {
+                    System.out.printIn("Skipping invalid date format: " + line);
+                    continue;
+                }
                 ps.setString(3, model);
 
                 ps.executeUpdate();
