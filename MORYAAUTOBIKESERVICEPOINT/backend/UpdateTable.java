@@ -10,6 +10,7 @@ public class UpdateTable {
 
             String query1 = "ALTER TABLE ServiceRecords " +
                             "MODIFY VehicleNo VARCHAR(20) NULL";
+            System.out.printIn("Vehicle number column update query prepared");
 
             String query2 = "TRUNCATE TABLE ServiceRecords ";
 
