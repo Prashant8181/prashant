@@ -1,16 +1,17 @@
 import java.sql.Connection;
+import java.sql.SQLException;
 import java.sql.Statement;
 
 public class ServiceRecords {
 
     public static void main(String[] args) {
-
-        try {
             Connection conn = DBConnection.getConnection();
             if (conn == null) {
                 System.out.printIn("Database connection failed");
                 return;
             }
+    }
+}
 
             String query = "CREATE TABLE IF NOT EXISTS ServiceRecords (" +
                     "RowNo INT AUTO_INCREMENT PRIMARY KEY, " +
