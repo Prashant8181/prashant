@@ -84,7 +84,27 @@ public static void displayRecords(Connection conn) throws SQLException {
     rs.close();
     stmt.close();
 }
-    
+
+    public static void updateRecord(Connection conn,
+        int rowNo, int nextDueKM) throws SQLException {
+
+    String query = "UPDATE ServiceRecords SET NextDueKM = ? WHERE RowNo = ?";
+
+    PreparedStatement ps = conn.prepareStatement(query);
+
+    ps.setInt(1, nextDueKM);
+    ps.setInt(2, rowNo);
+
+    int result = ps.executeUpdate();
+
+    if (result > 0) {
+        System.out.println("Service Record Updated Successfully");
+    } else {
+        System.out.println("Record Not Found");
+    }
+
+    ps.close();
+}
             Statement stmt = conn.createStatement();
             stmt.executeUpdate(query);
 
