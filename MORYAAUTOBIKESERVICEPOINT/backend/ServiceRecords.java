@@ -1,6 +1,7 @@
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.sql.PreparedStatement;
 
 public class ServiceRecords {
 
@@ -39,7 +40,29 @@ public class ServiceRecords {
 
     System.out.println("Table Created Successfully");
 }
-            
+
+    public static void insertRecord(Connection conn, String name,
+        String mob, String vehicleNo, String model,
+        int runningKM, int nextDueKM) throws SQLException {
+
+    String query = "INSERT INTO ServiceRecords " +
+            "(Name, Mob, VehicleNo, Model, RunningKM, NextDueKM) " +
+            "VALUES (?, ?, ?, ?, ?, ?)";
+
+    PreparedStatement ps = conn.prepareStatement(query);
+
+    ps.setString(1, name);
+    ps.setString(2, mob);
+    ps.setString(3, vehicleNo);
+    ps.setString(4, model);
+    ps.setInt(5, runningKM);
+    ps.setInt(6, nextDueKM);
+
+    ps.executeUpdate();
+    ps.close();
+
+    System.out.println("Service Record Added Successfully");
+}
 
             Statement stmt = conn.createStatement();
             stmt.executeUpdate(query);
