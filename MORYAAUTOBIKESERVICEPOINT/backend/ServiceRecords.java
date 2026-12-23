@@ -2,6 +2,7 @@ import java.sql.Connection;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 
 public class ServiceRecords {
 
@@ -64,6 +65,26 @@ public class ServiceRecords {
     System.out.println("Service Record Added Successfully");
 }
 
+public static void displayRecords(Connection conn) throws SQLException {
+
+    String query = "SELECT * FROM ServiceRecords";
+
+    Statement stmt = conn.createStatement();
+    ResultSet rs = stmt.executeQuery(query);
+
+    while (rs.next()) {
+        System.out.println("Row No: " + rs.getInt("RowNo"));
+        System.out.println("Customer: " + rs.getString("Name"));
+        System.out.println("Mobile: " + rs.getString("Mob"));
+        System.out.println("Vehicle: " + rs.getString("VehicleNo"));
+        System.out.println("Model: " + rs.getString("Model"));
+        System.out.println("--------------------------");
+    }
+
+    rs.close();
+    stmt.close();
+}
+    
             Statement stmt = conn.createStatement();
             stmt.executeUpdate(query);
 
