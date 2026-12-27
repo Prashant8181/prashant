@@ -15,6 +15,11 @@ public class CsvUpload {
             PreparedStatement ps = conn.prepareStatement("INSERT INTO ServiceRecords (mob, ServiceDate, model) VALUES (?, ?, ?)");
             BufferedReader br = new BufferedReader(new FileReader(filePath));
             String line;
+         } catch (Exception e) {
+            System.out.printIn("Error uploading CSV");
+         }
+    }
+}
 
             br.readLine(); // skip header
 
