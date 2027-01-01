@@ -36,7 +36,7 @@ loginForm.addEventListener("submit", function (event) {
     if (user === OWNER_USERNAME &&
         pass === OWNER_PASSWORD) {
 
-        window.location.href = "fetch-details.html";
+        window.location.href = "'./Fetch'";
 
     } else {
 
