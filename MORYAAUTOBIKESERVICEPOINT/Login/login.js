@@ -1,3 +1,6 @@
+// Default Demo Credentials
+const OWNER_USERNAME = "admin";
+const OWNER_PASSWORD = "Morya@123";
 
 const loginForm = document.getElementById("loginForm");
 
