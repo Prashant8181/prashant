@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Advika Residences | Elevated Co-Living for Working Men in Baner, Pune</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --obsidian: #111315;
+      --obsidian-soft: #1a1d21;
+      --obsidian-border: #272b30;
+      --sand: #efece6;
+      --sand-dark: #dfd9ce;
+      --white: #ffffff;
+      --bronze: #9e6240;
+      --bronze-light: #e5a989;
+      --bronze-dark: #7d4c30;
+      --text: #181a1d;
+      --muted: #5e636b;
+      --border: #e5e1d8;
+      --green-dark: #14532d;
+      --red-muted: #991b1b;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--white);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .heading-font {
+      font-family: 'Outfit', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    /* Icons */
+    .icon {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .icon-lg {
+      width: 24px;
+      height: 24px;
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.97) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes pulseSubtle {
+      0% { box-shadow: 0 0 0 0 rgba(158, 98, 64, 0.45); }
+      70% { box-shadow: 0 0 0 12px rgba(158, 98, 64, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(158, 98, 64, 0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+
+    /* Top Bar */
+    .top-bar {
+      background: var(--bronze);
+      color: var(--white);
+      text-align: center;
+      padding: 9px 16px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(17, 19, 21, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--obsidian-border);
+    }
+
+    .nav-container {
+      max-width: 1180px;
+      margin: auto;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--white);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo span {
+      color: var(--bronze-light);
+      font-weight: 500;
+    }
+
+    nav {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #cbd5e1;
+      font-weight: 500;
+      font-size: 0.88rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--bronze-light); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s, background 0.2s, border-color 0.2s;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-bronze {
+      background: var(--bronze);
+      color: var(--white);
+    }
+
+    .btn-bronze:hover { background: var(--bronze-dark); }
+
+    .btn-dark {
+      background: var(--obsidian);
+      color: var(--white);
+    }
+
+    .btn-dark:hover { background: #22262b; }
+
+    .btn-ghost-light {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-ghost-light:hover {
+      border-color: var(--bronze-light);
+      color: var(--bronze-light);
+    }
+
+    .btn-outline-dark {
+      background: transparent;
+      color: var(--obsidian);
+      border: 1px solid var(--obsidian);
+    }
+
+    .btn-outline-dark:hover {
+      background: var(--obsidian);
+      color: var(--white);
+    }
+
+    /* Hero Section (Obsidian) */
+    .hero {
+      background: var(--obsidian);
+      color: var(--white);
+      padding: 80px 24px 92px;
+      position: relative;
+      border-bottom: 1px solid var(--obsidian-border);
+    }
+
+    .hero-grid {
+      max-width: 1180px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-animate { animation: fadeUp 0.8s ease both; }
+    .hero-animate-2 { animation: fadeUp 0.9s 0.15s ease both; }
+
+    .eyebrow-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .pill-dark {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .pill-bronze {
+      background: rgba(158, 98, 64, 0.2);
+      color: var(--bronze-light);
+      border: 1px solid rgba(158, 98, 64, 0.55);
+    }
+
+    .pill-subtle {
+      background: var(--obsidian-soft);
+      color: #d1d5db;
+      border: 1px solid var(--obsidian-border);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.3rem, 4.5vw, 3.5rem);
+      line-height: 1.08;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: var(--white);
+    }
+
+    .hero h1 span {
+      color: var(--bronze-light);
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: #b8bec7;
+      margin-bottom: 32px;
+      max-width: 560px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    /* Right Hero Architectural Card */
+    .assurance-panel {
+      background: var(--obsidian-soft);
+      border: 1px solid var(--obsidian-border);
+      border-radius: var(--radius);
+      padding: 30px;
+    }
+
+    .assurance-highlight {
+      border-left: 3px solid var(--bronze-light);
+      padding-left: 16px;
+      margin-bottom: 24px;
+    }
+
+    .assurance-highlight span {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--bronze-light);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .assurance-highlight h3 {
+      font-size: 1.25rem;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+
+    .assurance-highlight p {
+      font-size: 0.88rem;
+      color: #9ca3af;
+      margin: 0;
+    }
+
+    .hero-specs {
+      list-style: none;
+      display: grid;
+      gap: 13px;
+      border-top: 1px solid var(--obsidian-border);
+      padding-top: 20px;
+    }
+
+    .hero-specs li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.9rem;
+      color: #e5e7eb;
+    }
+
+    .hero-specs svg { color: var(--bronze-light); }
+
+    /* Sections */
+    section { padding: 84px 24px; }
+    .bg-sand { background-color: var(--sand); }
+    .bg-white { background-color: var(--white); }
+    .container { max-width: 1180px; margin: auto; }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 44px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      color: var(--bronze);
+      font-weight: 700;
+      font-size: 0.76rem;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+      color: var(--obsidian);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .section-header p { color: var(--muted); font-size: 0.98rem; }
+
+    /* Location Filter Bar */
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 40px;
+    }
+
+    .filter-btn {
+      padding: 11px 20px;
+      border-radius: 50px;
+      border: 1px solid var(--sand-dark);
+      background: var(--white);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.86rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--obsidian);
+    }
+
+    .filter-btn.active {
+      background: var(--obsidian);
+      color: var(--white);
+      border-color: var(--obsidian);
+    }
+
+    /* Residence Cards */
+    .pg-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      margin-bottom: 64px;
+    }
+
+    .pg-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      animation: popIn 0.35s ease both;
+    }
+
+    .pg-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(17, 19, 21, 0.08);
+      border-color: var(--bronze);
+    }
+
+    .pg-card.featured {
+      border: 1.5px solid var(--bronze);
+    }
+
+    .card-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 5px 12px;
+      border-radius: 50px;
+      margin-bottom: 16px;
+    }
+
+    .badge-bronze { background: #f8efe9; color: var(--bronze-dark); }
+    .badge-neutral { background: var(--sand); color: var(--obsidian); }
+
+    .pg-card h3 {
+      font-size: 1.35rem;
+      color: var(--obsidian);
+      margin-bottom: 6px;
+    }
+
+    .pg-address {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      color: var(--bronze);
+      font-weight: 600;
+      font-size: 0.88rem;
+      margin-bottom: 18px;
+    }
+
+    .pg-specs {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .pg-specs li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+    }
+
+    .pg-specs svg { color: var(--bronze); }
+
+    .pg-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Virtual Visualization Gallery */
+    .media-type-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .type-btn {
+      padding: 8px 18px;
+      border-radius: 6px;
+      border: 1px solid var(--sand-dark);
+      background: var(--white);
+      font-weight: 600;
+      font-size: 0.84rem;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .type-btn.active {
+      background: var(--bronze);
+      color: var(--white);
+      border-color: var(--bronze);
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+    }
+
+    .media-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: popIn 0.35s ease both;
+    }
+
+    .media-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(17, 19, 21, 0.08);
+    }
+
+    .media-thumb {
+      aspect-ratio: 16 / 10;
+      background: var(--obsidian-soft);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .media-thumb img, .media-thumb video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .media-card:hover .media-thumb img {
+      transform: scale(1.05);
+    }
+
+    .branch-pill {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 2;
+      background: rgba(17, 19, 21, 0.86);
+      color: var(--bronze-light);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      padding: 4px 10px;
+      border-radius: 50px;
+      border: 1px solid rgba(229, 169, 137, 0.3);
+    }
+
+    .media-caption { padding: 16px 18px; }
+    .media-caption h4 { font-size: 1rem; color: var(--obsidian); margin-bottom: 4px; }
+    .media-caption p { font-size: 0.84rem; color: var(--muted); }
+
+    /* Culinary & 10-Day Refund Showcase */
+    .culinary-box {
+      background: var(--obsidian);
+      color: var(--white);
+      border-radius: 20px;
+      padding: 46px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+      border: 1px solid var(--obsidian-border);
+    }
+
+    .culinary-box h2 {
+      font-size: clamp(1.75rem, 3vw, 2.3rem);
+      color: var(--white);
+      margin-bottom: 14px;
+    }
+
+    .culinary-box p {
+      color: #b8bec7;
+      font-size: 0.96rem;
+    }
+
+    .refund-guarantee-strip {
+      background: rgba(158, 98, 64, 0.14);
+      border: 1px solid rgba(229, 169, 137, 0.4);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin: 22px 0;
+    }
+
+    .refund-guarantee-strip h4 {
+      color: var(--bronze-light);
+      font-size: 1.02rem;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .refund-guarantee-strip p {
+      color: #e5e7eb;
+      font-size: 0.88rem;
+      margin: 0;
+    }
+
+    .culinary-pillars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .pillar-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--obsidian-soft);
+      border: 1px solid var(--obsidian-border);
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: #f3f4f6;
+    }
+
+    .pillar-item svg { color: var(--bronze-light); }
+
+    .culinary-visual {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--obsidian-border);
+      background: var(--obsidian-soft);
+      aspect-ratio: 4 / 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .culinary-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .culinary-visual:hover img { transform: scale(1.04); }
+
+    /* Standards & Amenities */
+    .standards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .standard-card {
+      background: var(--white);
+      padding: 28px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .standard-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--bronze);
+    }
+
+    .standard-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--sand);
+      color: var(--obsidian);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .standard-card.strict-card {
+      background: #fdf8f8;
+      border-color: #ebd5d5;
+    }
+
+    .standard-card.strict-card .standard-icon {
+      background: #fae8e8;
+      color: var(--red-muted);
+    }
+
+    .standard-card h3 {
+      font-size: 1.1rem;
+      color: var(--obsidian);
+      margin-bottom: 6px;
+    }
+
+    .standard-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Contact & Map */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .contact-panel {
+      background: var(--white);
+      padding: 32px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    .form-group { margin-bottom: 16px; }
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--obsidian);
+      margin-bottom: 6px;
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--sand-dark);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: #fcfbf9;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: var(--bronze);
+      background: var(--white);
+    }
+
+    .address-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin: 16px 0 20px;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .address-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .address-list svg { color: var(--bronze); margin-top: 3px; }
+
+    .map-frame {
+      width: 100%;
+      height: 270px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-top: 16px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--obsidian);
+      color: #9ca3af;
+      text-align: center;
+      padding: 40px 24px;
+      font-size: 0.86rem;
+      border-top: 1px solid var(--obsidian-border);
+    }
+
+    footer strong {
+      font-family: 'Outfit', sans-serif;
+      color: var(--white);
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+    }
+
+    /* Floating Concierge WhatsApp Button */
+    .floating-wa {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 95;
+      background: var(--obsidian);
+      color: var(--white);
+      border: 1px solid var(--bronze);
+      padding: 13px 20px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      animation: pulseSubtle 2.8s infinite;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .floating-wa:hover {
+      transform: translateY(-2px);
+      background: var(--bronze);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Lightbox */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 19, 21, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 20px;
+    }
+
+    .modal-content { max-width: 920px; width: 100%; position: relative; text-align: center; animation: popIn 0.25s ease; }
+    .modal-content img { max-width: 100%; max-height: 82vh; border-radius: 10px; border: 1px solid var(--bronze); }
+    .modal-close {
+      position: absolute;
+      top: -42px;
+      right: 0;
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 2rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 880px) {
+      .hero-grid, .culinary-box, .contact-grid { grid-template-columns: 1fr; }
+      nav a.hide-mobile { display: none; }
+      .culinary-pillars { grid-template-columns: 1fr; }
+      .culinary-box { padding: 28px 22px; }
+      .floating-wa span { display: none; }
+      .floating-wa { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Announcement -->
+  <div class="top-bar">
+    2-Sharing Now Open at Pan Card Club Road (Near Westport) &bull; 10-Day Food Quality Refund Guarantee
+  </div>
+
+  <!-- Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">ADVIKA <span>RESIDENCES</span></a>
+      <nav>
+        <a href="#residences" class="hide-mobile">3 Locations</a>
+        <a href="#virtual-tour" class="hide-mobile">Virtual Tour</a>
+        <a href="#culinary" class="hide-mobile">Home Dining &amp; Guarantee</a>
+        <a href="#contact" class="btn btn-bronze" style="padding: 9px 18px; font-size: 0.84rem;">Schedule a Visit</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div class="hero-animate">
+        <div class="eyebrow-row">
+          <span class="pill-dark pill-bronze">2-Sharing Open &bull; Pan Card Club Rd</span>
+          <span class="pill-dark pill-subtle">10-Day Food Quality Refund</span>
+          <span class="pill-dark pill-subtle">Working Professionals Preferred</span>
+        </div>
+        <h1>Elevated Co-Living for <span>Working Men</span></h1>
+        <p>
+          Three prime Baner addresses offering fresh homemade meals, a 10-day food quality refund guarantee, and a calm, disciplined living environment.
+        </p>
+        <div class="hero-actions">
+          <a href="#residences" class="btn btn-bronze">Explore 3 Baner Locations</a>
+          <a href="#virtual-tour" class="btn btn-ghost-light">Take a Virtual Tour</a>
+        </div>
+      </div>
+
+      <div class="assurance-panel hero-animate-2">
+        <div class="assurance-highlight">
+          <span>The Culinary Assurance</span>
+          <h3>10-Day Food Quality Refund Policy</h3>
+          <p>Experience our freshly prepared homemade meals completely risk-free. If the food quality does not meet your standards within 10 days, we honor a transparent refund.</p>
+        </div>
+        <ul class="hero-specs">
+          <li>
+            <svg class="icon" viewBox="0 0 24 24"><path d="M3 7v11m0-4h18m0 4v-8a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2"/></svg>
+            <span><strong>Featured:</strong> Double-Sharing Available Near Westport</span>
+          </li>
+          <li>
+            <svg class="icon" viewBox="0 0 24 24"><path d="M20 7h-9m3 3H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2Z"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+            <span><strong>Community:</strong> Working Professionals Preferred</span>
+          </li>
+          <li>
+            <svg class="icon" viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+            <span><strong>Connectivity:</strong> Strong WiFi, 24/7 Security &amp; Parking</span>
+          </li>
+          <li>
+            <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+            <span><strong>Discipline:</strong> Alcohol Strictly Prohibited</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Residences + Filter -->
+  <section id="residences" class="bg-sand">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Our Baner Portfolio</span>
+        <h2>Filter All 3 Advika Boys PG Residences</h2>
+        <p>Select a location below to filter availability details, room photography, video walkthroughs, and map coordinates.</p>
+      </div>
+
+      <!-- Location Filter -->
+      <div class="filter-bar reveal">
+        <button class="filter-btn active" onclick="filterByBranch('all', this)">All 3 Residences</button>
+        <button class="filter-btn" onclick="filterByBranch('pancard1', this)">Pan Card Club Rd &mdash; Residence 1 (Westport)</button>
+        <button class="filter-btn" onclick="filterByBranch('pancard2', this)">Pan Card Club Rd &mdash; Residence 2 (Westport)</button>
+        <button class="filter-btn" onclick="filterByBranch('ganraj', this)">Ganraj Chowk (Near Zudio)</button>
+      </div>
+
+      <!-- 3 Residence Cards -->
+      <div class="pg-grid">
+        <!-- Pan Card 1 -->
+        <div class="pg-card featured branch-item reveal" data-branch="pancard1">
+          <div>
+            <span class="card-badge badge-bronze">2-Sharing Available Now</span>
+            <h3>Pan Card Club Rd &mdash; Residence 1</h3>
+            <div class="pg-address">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Near Westport, Pan Card Club Road, Baner 411045</span>
+            </div>
+            <ul class="pg-specs">
+              <li><svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> <strong>Highlighted:</strong> Spacious 2-Sharing Rooms</li>
+              <li><svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Daily Homemade Food (10-Day Refund Policy)</li>
+              <li><svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Strong WiFi, 24/7 Security &amp; Parking</li>
+              <li><svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Working Professionals &bull; Alcohol Prohibited</li>
+            </ul>
+          </div>
+          <div class="pg-actions">
+            <button class="btn btn-bronze" onclick="inquireBranch('Advika Boys PG - Pan Card Club Road (Near Westport - Residence 1) [2-Sharing]')">Inquire 2-Sharing</button>
+            <a href="#virtual-tour" class="btn btn-outline-dark" onclick="filterByBranch('pancard1', document.querySelectorAll('.filter-btn')[1])">View Media</a>
+          </div>
+        </div>
+
+        <!-- Pan Card 2 -->
+        <div class="pg-card featured branch-item reveal delay-1" data-branch="pancard2">
+          <div>
+            <span class="card-badge badge-bronze">2-Sharing Available Now</span>
+            <h3>Pan Card Club Rd &mdash; Residence 2</h3>
+            <div class="pg-address">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Near Westport, Pan Card Club Road, Baner 411045</span>
+            </div>
+            <ul class="pg-specs">
+              <li><svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> <strong>Highlighted:</strong> Executive 2-Sharing Rooms</li>
+              <li><svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Daily Homemade Food (10-Day Refund Policy)</li>
+              <li><svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Strong WiFi, 24/7 Security &amp; Parking</li>
+              <li><svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Working Professionals &bull; Alcohol Prohibited</li>
+            </ul>
+          </div>
+          <div class="pg-actions">
+            <button class="btn btn-bronze" onclick="inquireBranch('Advika Boys PG - Pan Card Club Road (Near Westport - Residence 2) [2-Sharing]')">Inquire 2-Sharing</button>
+            <a href="#virtual-tour" class="btn btn-outline-dark" onclick="filterByBranch('pancard2', document.querySelectorAll('.filter-btn')[2])">View Media</a>
+          </div>
+        </div>
+
+        <!-- Ganraj Chowk -->
+        <div class="pg-card branch-item reveal delay-2" data-branch="ganraj">
+          <div>
+            <span class="card-badge badge-neutral">Prime Baner Connectivity</span>
+            <h3>Ganraj Chowk Residence</h3>
+            <div class="pg-address">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Ganraj Chowk, Near Zudio, Baner, Pune 411045</span>
+            </div>
+            <ul class="pg-specs">
+              <li><svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Steps from Baner Main Road &amp; Zudio</li>
+              <li><svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Daily Homemade Food (10-Day Refund Policy)</li>
+              <li><svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Strong WiFi, 24/7 Security &amp; Parking</li>
+              <li><svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Working Professionals &bull; Alcohol Prohibited</li>
+            </ul>
+          </div>
+          <div class="pg-actions">
+            <button class="btn btn-dark" onclick="inquireBranch('Advika Boys PG - Ganraj Chowk (Near Zudio)')">Inquire Residence</button>
+            <a href="#virtual-tour" class="btn btn-outline-dark" onclick="filterByBranch('ganraj', document.querySelectorAll('.filter-btn')[3])">View Media</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Virtual Visualization Section -->
+      <div id="virtual-tour" style="padding-top: 16px;">
+        <div class="section-header reveal" style="margin-bottom: 24px;">
+          <span class="section-tag">Virtual Visualization</span>
+          <h2>Spaces Designed for Focus &amp; Rest</h2>
+          <p id="tour-subtitle">Showing photography &amp; walkthroughs for: <strong>All 3 Residences</strong></p>
+        </div>
+
+        <div class="media-type-tabs reveal">
+          <button class="type-btn active" onclick="filterMediaType('all', this)">All Media</button>
+          <button class="type-btn" onclick="filterMediaType('photo', this)">Photography</button>
+          <button class="type-btn" onclick="filterMediaType('video', this)">Video Walkthroughs</button>
+        </div>
+
+        <div class="media-grid">
+          <div class="media-card media-item reveal" data-branch="pancard1" data-type="photo">
+            <div class="media-thumb" onclick="openLightbox('images/pancard1-room.jpg')">
+              <span class="branch-pill">Pan Card Rd (1) &bull; 2-Sharing</span>
+              <img src="images/pancard1-room.jpg" alt="Pan Card Club Road Residence 1 Room"
+                onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22250%22><rect width=%22100%%22 height=%22100%%22 fill=%22%231a1d21%22/><text x=%2250%%22 y=%2250%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23e5a989%22 font-family=%22sans-serif%22 font-size=%2214%22>Add Photo: images/pancard1-room.jpg</text></svg>'" />
+            </div>
+            <div class="media-caption">
+              <h4>2-Sharing Suite &mdash; Westport (1)</h4>
+              <p>Well-ventilated double-sharing interiors with dedicated storage.</p>
+            </div>
+          </div>
+
+          <div class="media-card media-item reveal delay-1" data-branch="pancard2" data-type="photo">
+            <div class="media-thumb" onclick="openLightbox('images/pancard2-room.jpg')">
+              <span class="branch-pill">Pan Card Rd (2) &bull; 2-Sharing</span>
+              <img src="images/pancard2-room.jpg" alt="Pan Card Club Road Residence 2 Room"
+                onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22250%22><rect width=%22100%%22 height=%22100%%22 fill=%22%231a1d21%22/><text x=%2250%%22 y=%2250%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23e5a989%22 font-family=%22sans-serif%22 font-size=%2214%22>Add Photo: images/pancard2-room.jpg</text></svg>'" />
+            </div>
+            <div class="media-caption">
+              <h4>2-Sharing Suite &mdash; Westport (2)</h4>
+              <p>Clean, modern layout tailored for working professionals.</p>
+            </div>
+          </div>
+
+          <div class="media-card media-item reveal delay-2" data-branch="ganraj" data-type="photo">
+            <div class="media-thumb" onclick="openLightbox('images/ganraj-room.jpg')">
+              <span class="branch-pill">Ganraj Chowk &bull; Near Zudio</span>
+              <img src="images/ganraj-room.jpg" alt="Ganraj Chowk Residence Room"
+                onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22250%22><rect width=%22100%%22 height=%22100%%22 fill=%22%231a1d21%22/><text x=%2250%%22 y=%2250%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23e5a989%22 font-family=%22sans-serif%22 font-size=%2214%22>Add Photo: images/ganraj-room.jpg</text></svg>'" />
+            </div>
+            <div class="media-caption">
+              <h4>Ganraj Chowk Room &mdash; Near Zudio</h4>
+              <p>Quiet, well-maintained rooms near Baner Main Road.</p>
+            </div>
+          </div>
+
+          <div class="media-card media-item reveal" data-branch="pancard1" data-type="video">
+            <div class="media-thumb">
+              <span class="branch-pill">Pan Card Rd (1) &bull; Video</span>
+              <video controls preload="metadata">
+                <source src="videos/pancard1-tour.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="media-caption">
+              <h4>Video Walkthrough &mdash; Westport (1)</h4>
+              <p>Full virtual tour of our 2-sharing residence and facilities.</p>
+            </div>
+          </div>
+
+          <div class="media-card media-item reveal delay-1" data-branch="pancard2" data-type="video">
+            <div class="media-thumb">
+              <span class="branch-pill">Pan Card Rd (2) &bull; Video</span>
+              <video controls preload="metadata">
+                <source src="videos/pancard2-tour.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="media-caption">
+              <h4>Video Walkthrough &mdash; Westport (2)</h4>
+              <p>Explore the 2-sharing rooms, dining space, and parking.</p>
+            </div>
+          </div>
+
+          <div class="media-card media-item reveal delay-2" data-branch="ganraj" data-type="video">
+            <div class="media-thumb">
+              <span class="branch-pill">Ganraj Chowk &bull; Video</span>
+              <video controls preload="metadata">
+                <source src="videos/ganraj-tour.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="media-caption">
+              <h4>Video Walkthrough &mdash; Ganraj Chowk</h4>
+              <p>Complete visual walkthrough of our Ganraj Chowk residence.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Culinary & 10-Day Refund Showcase -->
+  <section id="culinary" class="bg-white">
+    <div class="container">
+      <div class="culinary-box reveal">
+        <div>
+          <span class="section-tag" style="color: var(--bronze-light);">Home-Style Dining Standard</span>
+          <h2>Authentic Homemade Meals, Backed by Our 10-Day Guarantee</h2>
+          <p>
+            Move past oily commercial mess food. Across all three Advika residences, meals are prepared fresh every single day with hygienic practices, balanced spices, and genuine home taste.
+          </p>
+
+          <div class="refund-guarantee-strip">
+            <h4>
+              <svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+              10-Day Food Quality Refund Policy
+            </h4>
+            <p>
+              We stand behind every meal we serve. Try our homemade dining completely risk-free&mdash;if our food quality falls short within your first 10 days, we honor a transparent refund.
+            </p>
+          </div>
+
+          <div class="culinary-pillars">
+            <div class="pillar-item">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+              Freshly Cooked Daily
+            </div>
+            <div class="pillar-item">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Hygienic Kitchen Standards
+            </div>
+            <div class="pillar-item">
+              <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+              Light, Balanced &amp; Nutritious
+            </div>
+            <div class="pillar-item">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+              Genuine Home Taste
+            </div>
+          </div>
+        </div>
+
+        <div class="culinary-visual">
+          <img src="images/homemade-food.jpg" alt="Homemade Meals at Advika Residences"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <div style="display:none; text-align:center; padding:24px; color:#e5a989;">
+            <svg class="icon-lg" viewBox="0 0 24 24" style="margin-bottom:8px;"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+            <div style="font-weight:600;">Add Homemade Dining Photo</div>
+            <small style="color:#9ca3af;">Save as <code>images/homemade-food.jpg</code></small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Residence Standards & Amenities -->
+  <section class="bg-sand" style="border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Residence Standards</span>
+        <h2>Built Around Comfort, Security &amp; Discipline</h2>
+      </div>
+      <div class="standards-grid">
+        <div class="standard-card reveal">
+          <div class="standard-icon">
+            <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M20 7h-9m3 3H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2Z"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+          </div>
+          <h3>Working Professionals Preferred</h3>
+          <p>A respectful, career-oriented community designed for corporate and IT professionals.</p>
+        </div>
+
+        <div class="standard-card reveal delay-1">
+          <div class="standard-icon">
+            <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+          </div>
+          <h3>High-Speed WiFi &amp; 24/7 Security</h3>
+          <p>Dependable high-speed internet for remote work alongside round-the-clock security.</p>
+        </div>
+
+        <div class="standard-card reveal delay-2">
+          <div class="standard-icon">
+            <svg class="icon icon-lg" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="7" rx="2"/><path d="M5 11l2-5h10l2 5"/><circle cx="7.5" cy="14.5" r="1"/><circle cx="16.5" cy="14.5" r="1"/></svg>
+          </div>
+          <h3>Dedicated Parking Available</h3>
+          <p>Secure, on-premises parking provided for residents' vehicles across our locations.</p>
+        </div>
+
+        <div class="standard-card strict-card reveal delay-3">
+          <div class="standard-icon">
+            <svg class="icon icon-lg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+          </div>
+          <h3 style="color: var(--red-muted);">Alcohol Strictly Prohibited</h3>
+          <p>A strict zero-tolerance alcohol policy ensures clean premises and undisturbed rest.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Map -->
+  <section id="contact" class="bg-white">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Private Viewings &amp; Inquiries</span>
+        <h2>Reserve Your Space at Advika</h2>
+        <p>Select your preferred Baner residence to receive tariff details or book a private walkthrough via WhatsApp.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-panel reveal">
+          <h3 style="font-size: 1.45rem; color: var(--obsidian); margin-bottom: 18px;">Direct Inquiry</h3>
+          <form onsubmit="sendToWhatsApp(event)">
+            <div class="form-group">
+              <label for="branchSelect">Preferred Residence *</label>
+              <select id="branchSelect" required>
+                <option value="Advika Boys PG - Pan Card Club Road (Near Westport - Residence 1) [2-Sharing]">Pan Card Club Rd &mdash; Residence 1 (Near Westport) [2-Sharing]</option>
+                <option value="Advika Boys PG - Pan Card Club Road (Near Westport - Residence 2) [2-Sharing]">Pan Card Club Rd &mdash; Residence 2 (Near Westport) [2-Sharing]</option>
+                <option value="Advika Boys PG - Ganraj Chowk (Near Zudio)">Ganraj Chowk Residence (Near Zudio), Baner</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="name">Full Name *</label>
+              <input type="text" id="name" placeholder="e.g., Rohan Kulkarni" required />
+            </div>
+            <div class="form-group">
+              <label for="phone">Mobile Number *</label>
+              <input type="tel" id="phone" placeholder="e.g., 9876543210" required />
+            </div>
+            <div class="form-group">
+              <label for="company">Organization / Profession *</label>
+              <input type="text" id="company" placeholder="e.g., Senior Analyst, Baner" required />
+            </div>
+            <div class="form-group">
+              <label for="message">Notes or Preferred Visit Time</label>
+              <textarea id="message" rows="2" placeholder="Ask about 2-sharing tariff, move-in date, or schedule a visit..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-bronze" style="width: 100%;">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              Connect via WhatsApp
+            </button>
+          </form>
+        </div>
+
+        <div class="contact-panel reveal delay-1">
+          <h3 style="font-size: 1.45rem; color: var(--obsidian); margin-bottom: 8px;">Three Baner Addresses</h3>
+          <ul class="address-list">
+            <li>
+              <svg class="icon" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span><strong>Residence 1:</strong> Pan Card Club Road, Near Westport, Baner, Pune 411045 <em>(2-Sharing Open)</em></span>
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span><strong>Residence 2:</strong> Pan Card Club Road, Near Westport, Baner, Pune 411045 <em>(2-Sharing Open)</em></span>
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span><strong>Residence 3:</strong> Ganraj Chowk, Near Zudio, Baner, Pune 411045</span>
+            </li>
+          </ul>
+          <p style="font-size: 0.94rem; display: flex; align-items: center; gap: 8px;">
+            <svg class="icon" viewBox="0 0 24 24" style="color: var(--bronze);"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <strong>Direct Desk:</strong>
+            <a href="tel:+91XXXXXXXXXX" style="color: var(--bronze); font-weight: 700; text-decoration: none;">+91 XXXXX XXXXX</a>
+          </p>
+
+          <iframe id="pgMap" class="map-frame" loading="lazy"
+            src="https://www.google.com/maps?q=Westport,+Pan+Card+Club+Road,+Baner,+Pune+411045&output=embed">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p><strong>ADVIKA RESIDENCES</strong></p>
+    <p style="margin-top: 8px;">Pan Card Club Road (Near Westport) &amp; Ganraj Chowk (Near Zudio), Baner, Pune 411045</p>
+    <p style="margin-top: 6px; font-size: 0.8rem; color: #6b7280;">Elevated Co-Living for Working Men &bull; 10-Day Food Quality Refund Policy &bull; Alcohol Strictly Prohibited</p>
+  </footer>
+
+  <!-- Floating Concierge Button -->
+  <a href="javascript:void(0)" onclick="openQuickWhatsApp()" class="floating-wa" aria-label="Inquire on WhatsApp">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    <span>WhatsApp Concierge</span>
+  </a>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="modal hidden" onclick="closeLightbox()">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeLightbox()">&times;</button>
+      <img id="lightbox-img" src="" alt="Residence Preview" />
+    </div>
+  </div>
+
+  <script>
+    // REPLACE WITH YOUR REAL WHATSAPP NUMBER (country code 91 + 10 digits)
+    const OWNER_WHATSAPP = "91XXXXXXXXXX";
+
+    let currentBranch = "all";
+    let currentMediaType = "all";
+
+    const branchNames = {
+      all: "All 3 Residences",
+      pancard1: "Pan Card Club Road — Residence 1 (Near Westport)",
+      pancard2: "Pan Card Club Road — Residence 2 (Near Westport)",
+      ganraj: "Ganraj Chowk Residence (Near Zudio)"
+    };
+
+    // Scroll Reveal Observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    function filterByBranch(branch, btn) {
+      currentBranch = branch;
+
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      document.querySelectorAll('.branch-item').forEach(card => {
+        if (branch === 'all' || card.dataset.branch === branch) {
+          card.classList.remove('hidden');
+          card.classList.add('visible');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      document.getElementById('tour-subtitle').innerHTML =
+        `Showing photography &amp; walkthroughs for: <strong>${branchNames[branch]}</strong>`;
+      applyMediaFilters();
+
+      const mapEl = document.getElementById('pgMap');
+      if (branch === 'ganraj') {
+        mapEl.src = "https://www.google.com/maps?q=Ganraj+Chowk,+Zudio,+Baner,+Pune+411045&output=embed";
+      } else {
+        mapEl.src = "https://www.google.com/maps?q=Westport,+Pan+Card+Club+Road,+Baner,+Pune+411045&output=embed";
+      }
+    }
+
+    function filterMediaType(type, btn) {
+      currentMediaType = type;
+      document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      applyMediaFilters();
+    }
+
+    function applyMediaFilters() {
+      document.querySelectorAll('.media-item').forEach(item => {
+        const matchBranch = (currentBranch === 'all' || item.dataset.branch === currentBranch);
+        const matchType = (currentMediaType === 'all' || item.dataset.type === currentMediaType);
+        if (matchBranch && matchType) {
+          item.classList.remove('hidden');
+          item.classList.add('visible');
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+    }
+
+    function inquireBranch(branchValue) {
+      document.getElementById('branchSelect').value = branchValue;
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function openLightbox(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.add('hidden');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    function openQuickWhatsApp() {
+      const text = encodeURIComponent("Hello! I visited the Advika Residences website and would like tariff and availability details.");
+      window.open(`https://wa.me/${OWNER_WHATSAPP}?text=${text}`, '_blank');
+    }
+
+    function sendToWhatsApp(e) {
+      e.preventDefault();
+      const branch = document.getElementById('branchSelect').value;
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const company = document.getElementById('company').value.trim();
+      const msg = document.getElementById('message').value.trim() || "Please share tariff and room availability details.";
+
+      const text = `Hello! Inquiry from *Advika Residences* website:%0A%0A` +
+                   `*Residence:* ${encodeURIComponent(branch)}%0A` +
+                   `*Name:* ${encodeURIComponent(name)}%0A` +
+                   `*Phone:* ${encodeURIComponent(phone)}%0A` +
+                   `*Profession:* ${encodeURIComponent(company)}%0A` +
+                   `*Message:* ${encodeURIComponent(msg)}`;
+
+      window.open(`https://wa.me/${OWNER_WHATSAPP}?text=${text}`, '_blank');
+    }
+  </script>
+</body>
+</html>
