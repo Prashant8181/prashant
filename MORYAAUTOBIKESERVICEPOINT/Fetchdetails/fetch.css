@@ -9,6 +9,7 @@
 
 body {
     margin: 0;
+   padding-top: 105px;
     font-family: 'Segoe UI', Arial, sans-serif;
     background: #f4f6f9;
     color: #333;
@@ -163,7 +164,7 @@ marquee {
     max-width: 1450px;
 
     margin: 12px auto 25px;
-    padding: 0;
+    padding: 15;
 }
 
 
