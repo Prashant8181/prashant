@@ -1,633 +1,915 @@
 
+/* =========================================
+   GLOBAL SETTINGS
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
-    font-family: 'Segoe UI';
-   background: #f4f6f9;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f6f9;
+    color: #333;
+    overflow-x: hidden;
 }
 
 
+/* =========================================
+   HEADER
+========================================= */
 
-h1 {
-    text-align: center;
-    color: #0b3d5c;
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+
+    width: 100%;
+    min-height: 105px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 10px 30px;
+
+    background: #fff;
+    z-index: 1000;
+
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
 }
 
+.logo {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
 
 .logo img {
-    width: 100px;
+    width: 95px;
     height: 80px;
-    border-radius: 45%;
+    border-radius: 50%;
     object-fit: cover;
 }
 
 .title {
-    text-align: center;
     flex: 1;
-    position: static;
-    transform: none;
+    text-align: center;
 }
 
-.title h1,
+.title h1 {
+    margin: 0;
+    font-size: 26px;
+    letter-spacing: 1px;
+    font-weight: bold;
+    color: #1e3c72;
+}
+
 .title p {
-    padding-right: 0;
+    margin: 6px 0 0;
+    font-size: 13px;
+    color: #777;
 }
 
-.nav{
-    display:flex;
-    align-items:center;
-    justify-content:flex-end;
-    gap:28px;
 
-    flex-shrink:0;
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 22px;
+    flex-shrink: 0;
 }
 
-.nav a{
-    display:flex;
-    align-items:center;
-    gap:6px;
+.nav a {
+    display: flex;
+    align-items: center;
+    gap: 7px;
 
-    text-decoration:none;
-    color:#000;
-    font-weight:600;
-    white-space:nowrap;
+    text-decoration: none;
+    color: #333;
+
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+
+    transition: 0.3s;
 }
+
+.nav a:hover {
+    color: #1e3c72;
+}
+
+.nav a i {
+    color: #1e3c72;
+}
+
+
+/* =========================================
+   HEADER DIVIDER
+========================================= */
+
+hr {
+    border: none;
+    height: 1px;
+    background: #e5e8ed;
+    margin: 0;
+}
+
+
+/* =========================================
+   MARQUEE
+========================================= */
 
 marquee {
-    font-family: 'Poppins', 'Segoe UI', sans-serif;   /* 🔥 modern premium font */
-    font-size: 16px;                                  /* clean readable */
-    font-weight: 600;                                 /* bold but classy */
-    color: #ffffff;                                   /* white text */
-    
-    background: linear-gradient(90deg, #1e3c72, #2a5298); /* 🔥 premium blue gradient */
-    
-    padding: 12px 0;                                  /* height */
-    border-radius: 8px;                               /* smooth corners */
-    
-    letter-spacing: 0.8px;                            /* stylish spacing */
-    
-    box-shadow: 0 4px 12px rgba(0,0,0,0.15);         /* soft shadow */
-    
-    margin-top: 10px;
+    display: block;
+
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+
+    color: #fff;
+
+    background: linear-gradient(
+        90deg,
+        #1e3c72,
+        #2a5298
+    );
+
+    padding: 10px 0;
+
+    letter-spacing: 0.5px;
+
     width: 100%;
-    
-    border-top: 2px solid rgba(255,255,255,0.2);
-    border-bottom: 2px solid rgba(255,255,255,0.2);
-}
-/* ===========================
-        HEADER
-=========================== */
 
-.header{
-    position:fixed;
-    top:0;
-    left:0;
-    right:0;
-
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-
-    padding:15px 30px;
-
-    background:#fff;
-    z-index:1000;
-
-    box-sizing:border-box;
-    width:100%;
-}
-
-.logo{
-    display:flex;
-    align-items:center;
-}
-
-.logo img{
-    width:95px;
-    height:80px;
-    border-radius:50%;
-    object-fit:cover;
-}
-
-.title{
-    flex:1;
-    text-align:center;
-}
-
-.title h1{
-    margin:0;
-    color:#0b3d5c;
-    font-size:30px;
-}
-
-.title p{
-    margin-top:5px;
-    color:#666;
-}
-
-.nav{
-    display:flex;
-    align-items:center;
-    gap:25px;
-}
-
-.nav a:hover{
-    color:#1e3c72;
-}
-
-/* ===========================
-            HR
-=========================== */
-
-hr{
-    border:none;
-    height:2px;
-    background:linear-gradient(to right,transparent,#ccc,transparent);
-    margin:0 40px;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
 }
 
 
-/* ===========================
-        MAIN CONTAINER
-=========================== */
+/* =========================================
+   MAIN CONTAINER
+========================================= */
 
-.container{
-    width:95%;
-    max-width:1400px;
-    margin:145px auto 25px;
-    padding:0; 
+.container {
+    width: 96%;
+    max-width: 1450px;
+
+    margin: 12px auto 25px;
+    padding: 0;
 }
 
 
-/* ===========================
-            CARD
-=========================== */
+/* =========================================
+   COMMON CARD
+========================================= */
 
-.card{
-    background:#fff;
-    border-radius:15px;
-    padding:25px;
-    margin-bottom:25px;
-    box-shadow:0 2px 10px rgba(0,0,0,.06);
+.card {
+    background: #fff;
+
+    border-radius: 12px;
+
+    padding: 22px 25px;
+
+    margin-bottom: 18px;
+
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+
+    border: 1px solid #edf0f4;
 }
 
 
-/* ===========================
-        CARD HEADER
-=========================== */
+/* =========================================
+   SEARCH CARD HEADER
+========================================= */
 
-.card-header{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:25px;
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 15px;
+
+    margin-bottom: 22px;
 }
 
-.header-actions{
-    display:flex;
-    gap:12px;
-}
+.card-header h2 {
+    margin: 0;
 
-
-/* ===========================
-        SEARCH GRID
-=========================== */
-
-.search-grid{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:20px;
-    align-items:end;
-}
-
-.field{
-    display:flex;
-    flex-direction:column;
-}
-
-.field label{
-    margin-bottom:8px;
-    font-size:13px;
-    font-weight:600;
+    font-size: 20px;
+    color: #1e3c72;
+    font-weight: 700;
 }
 
 
-/* ===========================
-        INPUTS
-=========================== */
+/* =========================================
+   HEADER BUTTONS
+========================================= */
 
-.input-box{
-    display:flex;
-    align-items:center;
-    border:1px solid #ddd;
-    border-radius:10px;
-    padding:10px;
-    background:#fff;
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
-.input-box input{
-    width:100%;
-    border:none;
-    outline:none;
-    font-size:14px;
+/* TOTAL BUSINESS BUTTON */
+
+.total-btn {
+    background: linear-gradient(
+        135deg,
+        #1e3c72,
+        #2a5298
+    );
+
+    color: white;
+
+    padding: 11px 19px;
+
+    border: none;
+    border-radius: 7px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.3s;
 }
 
-
-/* ===========================
-        DATE RANGE
-=========================== */
-
-.date-range{
-    display:flex;
-    align-items:center;
-    gap:8px;
+.total-btn:hover {
+    background: #16325c;
+    transform: translateY(-2px);
 }
 
-.date-range input{
-    flex:1;
+/* RESET BUTTON */
+
+.reset-btn {
+    background: #fff0f0;
+
+    color: #d9534f;
+
+    padding: 11px 19px;
+
+    border: 1px solid #f1caca;
+    border-radius: 7px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.3s;
 }
 
-#upStart,
-#upEnd{
-    width:100%;
-}
-
-
-/* ===========================
-      TOTAL BUSINESS
-=========================== */
-
-.total-section{
-    grid-column:span 2;
-}
-
-.total-section .date-range{
-    border:1px solid #ddd;
-    border-radius:10px;
-    padding:8px;
-}
-
-
-/* ===========================
-        SEARCH BUTTON
-=========================== */
-
-.search-btn-box{
-    grid-column:1 / -1;
-    display:flex;
-    justify-content:center;
-}
-
-.search-btn{
-    width:260px;
-    padding:12px;
-    border:none;
-    border-radius:10px;
-    background:#1e3c72;
-    color:#fff;
-    font-size:15px;
-}
-
-.search-btn:hover{
-    background:#16325c;
+.reset-btn:hover {
+    background: #d9534f;
+    color: #fff;
 }
 
 
-/* ===========================
-        TABLE HEADER
-=========================== */
+/* =========================================
+   SEARCH GRID
+========================================= */
 
-.table-header{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:15px;
+.search-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 20px;
+
+    align-items: end;
 }
 
-.table-actions{
-    display:flex;
-    align-items:center;
-    gap:10px;
+.field {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    position: relative;
 }
 
-#searchInput{
-    width:230px;
-    padding:9px;
+.field label {
+    margin-bottom: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    color: #333;
 }
 
 
-/* ===========================
-            TABLE
-=========================== */
+/* =========================================
+   INPUT BOX
+========================================= */
 
-table{
-    width:100%;
-    border-collapse:collapse;
-    margin-top:15px;
+.input-box {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    min-height: 43px;
+
+    border: 1px solid #d9dee7;
+    border-radius: 7px;
+
+    padding: 0 11px;
+
+    background: #fff;
+
+    transition: 0.3s;
 }
 
-th{
-    background:#1e3c72;
-    color:#fff;
-    text-align:left;
+.input-box:focus-within {
+    border-color: #1e3c72;
+
+    box-shadow: 0 0 0 3px rgba(30,60,114,0.08);
+}
+
+.input-box input {
+    width: 100%;
+    min-width: 0;
+
+    border: none;
+    outline: none;
+
+    font-size: 13px;
+    font-family: inherit;
+
+    background: transparent;
+    color: #333;
+}
+
+.input-box i {
+    color: #1e3c72;
+    font-size: 13px;
+}
+
+
+/* =========================================
+   DATE RANGE
+========================================= */
+
+.date-range {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    width: 100%;
+}
+
+.date-range input {
+    min-width: 0;
+    width: 100%;
+}
+
+.date-range span {
+    font-size: 12px;
+    font-weight: 600;
+    color: #777;
+    flex-shrink: 0;
+}
+
+.date-range .input-box {
+    flex: 1;
+}
+
+
+/* =========================================
+   UPCOMING SERVICE
+========================================= */
+
+.field:has(#upStart) {
+    grid-column: span 2;
+}
+
+
+/* =========================================
+   TOTAL BUSINESS SECTION
+========================================= */
+
+.total-section {
+    grid-column: span 2;
+}
+
+.total-section .date-range {
+    display: flex;
+    align-items: center;
+
+    background: #f8faff;
+
+    border: 1px solid #dce4f1;
+    border-radius: 7px;
+
+    padding: 5px 8px;
+}
+
+.total-section .date-range input {
+    width: 100%;
+    min-width: 0;
+
+    padding: 7px 4px;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    font-size: 13px;
+    font-family: inherit;
+}
+
+.total-section .date-range input:focus {
+    outline: none;
+}
+
+
+/* =========================================
+   SEARCH BUTTON
+========================================= */
+
+.search-btn-box {
+    grid-column: 1 / -1;
+
+    display: flex;
+    justify-content: center;
+
+    margin-top: 2px;
+}
+
+.search-btn {
+    width: 220px;
+
+    padding: 12px 20px;
+
+    border: none;
+    border-radius: 7px;
+
+    background: linear-gradient(
+        135deg,
+        #1e3c72,
+        #2a5298
+    );
+
+    color: #fff;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.search-btn:hover {
+    background: #16325c;
+    transform: translateY(-2px);
+}
+
+
+/* =========================================
+   TABLE HEADER
+========================================= */
+
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 15px;
+
+    margin-bottom: 15px;
+}
+
+.table-header h2 {
+    margin: 0;
+
+    font-size: 20px;
+    color: #1e3c72;
+}
+
+.table-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+
+/* =========================================
+   EXTRACT BUTTON
+========================================= */
+
+.extract-btn1 {
+    background: #e7f0ff;
+    color: #1e3c72;
+
+    border: 1px solid #cbdcf5;
+
+    border-radius: 7px;
+
+    padding: 10px 17px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.extract-btn1:hover {
+    background: #1e3c72;
+    color: white;
+}
+
+
+/* =========================================
+   TABLE SEARCH INPUT
+========================================= */
+
+#searchInput {
+    width: 220px;
+
+    padding: 10px 12px;
+
+    border: 1px solid #d9dee7;
+    border-radius: 7px;
+
+    outline: none;
+
+    font-size: 13px;
+}
+
+#searchInput:focus {
+    border-color: #1e3c72;
+    box-shadow: 0 0 0 3px rgba(30,60,114,0.08);
+}
+
+
+/* =========================================
+   RESULTS TABLE
+========================================= */
+
+table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    margin-top: 12px;
+
+    font-size: 13px;
+}
+
+thead {
+    background: #1e3c72;
+    color: #fff;
+}
+
+th {
+    background: #1e3c72;
+    color: #fff;
+
+    text-align: left;
+
+    font-weight: 600;
+    white-space: nowrap;
 }
 
 th,
-td{
-    padding:12px;
-    border-bottom:1px solid #e5e5e5;
+td {
+    padding: 13px 12px;
+
+    border-bottom: 1px solid #e8ebf0;
 }
 
-tbody tr:hover{
-    background:#f7f9fc;
+tbody tr:nth-child(even) {
+    background: #fafbfd;
 }
 
-
-/* ===========================
-        PAGINATION
-=========================== */
-
-.pagination{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-top:25px;
-}
-
-.page-btns{
-    display:flex;
-    gap:8px;
-}
-
-.page-btns button{
-    width:38px;
-    height:38px;
+tbody tr:hover {
+    background: #edf4ff;
 }
 
 
-/* ===========================
-      SUGGESTIONS
-=========================== */
+/* =========================================
+   PAGINATION
+========================================= */
 
-.suggestions-box{
-    position:absolute;
-    width:100%;
-    max-height:180px;
-    overflow-y:auto;
-    background:#fff;
-    border:1px solid #ddd;
-    z-index:999;
+.pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-top: 22px;
+
+    gap: 12px;
 }
 
-/* ========================================================= */
-/* ================= MOBILE PORTRAIT VIEW ================== */
-/* ========================================================= */
-@media screen and (max-width:768px){
+#pageInfo {
+    color: #666;
+    font-size: 13px;
+}
 
-    body{
-        overflow-x:hidden;
-        background:#f4f6f9;
+.page-btns {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.page-btns button {
+    width: 36px;
+    height: 36px;
+
+    border: 1px solid #dce2eb;
+    border-radius: 6px;
+
+    background: #fff;
+    color: #1e3c72;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.page-btns button:hover,
+.page-btns button.active {
+    background: #1e3c72;
+    color: #fff;
+    border-color: #1e3c72;
+}
+
+
+/* =========================================
+   AUTOCOMPLETE SUGGESTIONS
+========================================= */
+
+.suggestions-box {
+    position: absolute;
+
+    top: 100%;
+    left: 0;
+
+    width: 100%;
+    max-height: 180px;
+
+    overflow-y: auto;
+
+    background: #fff;
+
+    border: 1px solid #dce2eb;
+    border-radius: 0 0 7px 7px;
+
+    z-index: 999;
+
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE DESIGN
+========================================= */
+
+@media screen and (max-width: 768px) {
+
+    body {
+        overflow-x: hidden;
     }
 
-    /* ================= HEADER ================= */
 
-    .header{
-        display:flex;
-        flex-direction:column;
-        align-items:center;
-        justify-content:center;
-        padding:10px;
-        position:fixed;
-        top:0;
-        left:0;
-        width:100%;
-        z-index:1000;
-        background:#fff;
-        box-sizing:border-box;
+    /* HEADER */
+
+    .header {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+        min-height: auto;
+
+        padding: 10px;
+
+        gap: 5px;
     }
 
-    .logo img{
-        width:65px;
-        height:65px;
+    .logo img {
+        width: 60px;
+        height: 60px;
     }
 
-    .title{
-        width:100%;
-        text-align:center;
-        margin-top:5px;
+    .title {
+        width: 100%;
+        text-align: center;
     }
 
-    .title h1{
-        font-size:18px;
-        margin:5px 0;
-        line-height:1.3;
+    .title h1 {
+        font-size: 18px;
+        letter-spacing: 0.5px;
     }
 
-    .title p{
-        font-size:12px;
-        margin:0;
+    .title p {
+        font-size: 11px;
+        margin-top: 3px;
     }
 
 
-    
+    /* NAVIGATION */
 
-    hr{
-        display:none;
+    .nav {
+        width: 100%;
+
+        display: flex;
+        justify-content: center;
+
+        gap: 15px;
+
+        margin-top: 7px;
+        flex-wrap: wrap;
     }
 
-    /* ================= CONTAINER ================= */
-
-    .container{
-        width:95%;
-        margin:205px auto 20px;
-        padding:0;
+    .nav a {
+        font-size: 12px;
+        gap: 4px;
     }
 
-    .card{
-        padding:15px;
-        border-radius:12px;
+
+    hr {
+        display: none;
     }
 
-    /* ================= CARD HEADER ================= */
 
-    .card-header{
-        flex-direction:column;
-        align-items:flex-start;
-        gap:12px;
+    /* MARQUEE */
+
+    marquee {
+        font-size: 12px;
+        padding: 8px 0;
     }
 
-    .card-header h2{
-        margin:0;
-        font-size:20px;
+
+    /* CONTAINER */
+
+    .container {
+        width: 96%;
+        margin: 10px auto 20px;
     }
 
-    .header-actions{
-        width:100%;
-        display:flex;
-        flex-direction:column;
-        gap:10px;
+
+    /* CARD */
+
+    .card {
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 14px;
     }
 
-    .header-actions button{
-        width:100%;
+
+    /* CARD HEADER */
+
+    .card-header {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 13px;
+        margin-bottom: 18px;
     }
 
-    /* ================= SEARCH GRID ================= */
-
-    .search-grid{
-        display:grid;
-        grid-template-columns:1fr;
-        gap:16px;
+    .card-header h2 {
+        font-size: 17px;
+        line-height: 1.4;
     }
 
-    .field{
-        width:100%;
+    .header-actions {
+        width: 100%;
+        display: flex;
+        gap: 10px;
     }
 
-    .field label{
-        display:block;
-        margin-bottom:6px;
-        font-size:13px;
-        font-weight:600;
+    .header-actions button {
+        flex: 1;
+        padding: 11px 8px;
+        font-size: 12px;
     }
 
-    .input-box{
-        width:100%;
-        box-sizing:border-box;
+
+    /* SEARCH GRID */
+
+    .search-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
     }
 
-    .input-box input{
-        width:100%;
-        font-size:14px;
+    .field {
+        width: 100%;
+        grid-column: auto;
     }
 
-    /* ================= DATE RANGE ================= */
-
-    .date-range{
-        display:flex;
-        flex-direction:column;
-        align-items:stretch;
-        gap:8px;
+    .field:has(#upStart) {
+        grid-column: auto;
     }
 
-    .date-range span{
-        text-align:center;
-        font-weight:600;
+    .total-section {
+        grid-column: auto;
     }
 
-    .date-range input,
-    #upStart,
-    #upEnd{
-        width:100%;
-        box-sizing:border-box;
+
+    /* DATE RANGE */
+
+    .date-range {
+        gap: 6px;
     }
 
-    .total-section{
-        grid-column:auto;
+    .date-range input {
+        min-width: 0;
     }
 
-    .total-section .date-range{
-        padding:10px;
+    .total-section .date-range {
+        padding: 6px;
     }
 
-    .total-section .date-range input{
-        width:100%;
+    .total-section .date-range input {
+        font-size: 12px;
     }
 
-    /* ================= SEARCH BUTTON ================= */
 
-    .search-btn-box{
-        grid-column:auto;
-        width:100%;
+    /* SEARCH BUTTON */
+
+    .search-btn-box {
+        grid-column: auto;
+        margin-top: 5px;
     }
 
-    .search-btn{
-        width:100%;
-        padding:13px;
-        font-size:15px;
+    .search-btn {
+        width: 100%;
+        padding: 12px;
     }
 
-    /* ================= TABLE HEADER ================= */
 
-    .table-header{
-        display:flex;
-        flex-direction:column;
-        gap:15px;
+    /* TABLE HEADER */
+
+    .table-header {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 13px;
     }
 
-    .table-actions{
-        display:flex;
-        flex-direction:column;
-        width:100%;
-        gap:10px;
+    .table-header h2 {
+        font-size: 18px;
     }
 
-    .extract-btn1{
-        width:100%;
-        justify-content:center;
+    .table-actions {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 10px;
     }
 
-    #searchInput{
-        width:100%;
-        box-sizing:border-box;
+    .extract-btn1 {
+        width: 100%;
     }
 
-    /* ================= TABLE ================= */
-
-    table{
-        display:block;
-        width:100%;
-        overflow-x:auto;
-        white-space:nowrap;
-        margin-top:15px;
+    #searchInput {
+        width: 100%;
     }
 
-    thead{
-        display:table-header-group;
-    }
 
-    tbody{
-        display:table-row-group;
+    /* TABLE */
+
+    table {
+        display: block;
+
+        width: 100%;
+        overflow-x: auto;
+
+        white-space: nowrap;
     }
 
     th,
-    td{
-        padding:10px;
-        font-size:13px;
+    td {
+        padding: 10px;
+        font-size: 12px;
     }
 
-    /* ================= ACTION BUTTONS ================= */
 
-    .view-btn,
-    .delete-btn{
-        padding:6px 10px;
-        font-size:12px;
+    /* PAGINATION */
+
+    .pagination {
+        flex-direction: column;
+        align-items: center;
+
+        gap: 13px;
+
+        text-align: center;
     }
 
-    /* ================= PAGINATION ================= */
-
-    .pagination{
-        display:flex;
-        flex-direction:column;
-        gap:12px;
-        align-items:center;
-        text-align:center;
+    .page-btns {
+        justify-content: center;
     }
 
-    .page-btns{
-        display:flex;
-        gap:10px;
-    }
-
-    .page-btns button{
-        width:40px;
-        height:40px;
-    }
-
-    /* ================= SUGGESTION BOX ================= */
-
-    .suggestions-box{
-        max-height:180px;
-        overflow-y:auto;
+    .page-btns button {
+        width: 36px;
+        height: 36px;
     }
 
 }
