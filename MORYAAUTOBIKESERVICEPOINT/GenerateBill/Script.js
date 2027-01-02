@@ -328,7 +328,7 @@ function saveData() {
 
     localStorage.setItem("bills", JSON.stringify(allBills));
 
-    alert("Saved Successfully (Demo Mode)");
+    alert("Data Saved Successfully");
 
     loadDashboard();
 }
